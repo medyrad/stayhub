@@ -1,0 +1,10 @@
+{
+  "name": "@stayhub/stayhub-e2e",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "implicitDependencies": [
+      "@stayhub/stayhub"
+    ]
+  }
+}
