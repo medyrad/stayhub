@@ -8,6 +8,9 @@
     },
     {
       "path": "./apps/stayhub"
+    },
+    {
+      "path": "./libs/ui"
     }
   ]
 }

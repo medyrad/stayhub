@@ -1,0 +1,57 @@
+{
+  "name": "stayhub",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/stayhub",
+  "projectType": "application",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/next:build",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "dist/apps/stayhub"
+      },
+      "configurations": {
+        "development": {
+          "outputPath": "apps/stayhub"
+        },
+        "production": {
+          "outputPath": "dist/apps/stayhub"
+        }
+      }
+    },
+    "serve": {
+      "executor": "@nx/next:server",
+      "defaultConfiguration": "development",
+      "options": {
+        "buildTarget": "stayhub:build",
+        "dev": true
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "stayhub:build:development",
+          "dev": true
+        },
+        "production": {
+          "buildTarget": "stayhub:build:production",
+          "dev": false
+        }
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "lintFilePatterns": ["apps/stayhub/**/*.{ts,tsx,js,jsx}"]
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{projectName}"],
+      "options": {
+        "jestConfig": "apps/stayhub/jest.config.ts"
+      }
+    }
+  }
+}

@@ -1,18 +1,18 @@
-const nextJest = require('next/jest.js');
+const nextJest = require("next/jest.js");
 
 const createJestConfig = nextJest({
-  dir: './',
+	dir: "./",
 });
 
 const config = {
-  displayName: '@stayhub/stayhub',
-  preset: '../../jest.preset.js',
-  transform: {
-    '^(?!.*\\.(js|jsx|ts|tsx|css|json)$)': '@nx/react/plugins/jest',
-  },
-  moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx'],
-  coverageDirectory: '../../coverage/apps/stayhub',
-  testEnvironment: 'jsdom',
+	displayName: "@stayhub/stayhub",
+	preset: "../../jest.preset.js",
+	transform: {
+		"^(?!.*\\.(js|jsx|ts|tsx|css|json)$)": "@nx/react/plugins/jest",
+	},
+	moduleFileExtensions: ["ts", "tsx", "js", "jsx"],
+	coverageDirectory: "../../coverage/apps/stayhub",
+	testEnvironment: "jsdom",
 };
 
 module.exports = createJestConfig(config);

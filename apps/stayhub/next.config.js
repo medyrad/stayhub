@@ -1,8 +1,9 @@
 //@ts-check
 
+const withPWA = require('next-pwa')({ dest: 'public' });
+
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const { composePlugins, withNx } = require('@nx/next');
-
 
 /**
  * @type {import('@nx/next/plugins/with-nx').WithNxOptions}
@@ -18,5 +19,4 @@ const plugins = [
   withNx,
 ];
 
-module.exports = composePlugins(...plugins)(nextConfig);
-
+module.exports = withPWA(composePlugins(...plugins)(nextConfig));
